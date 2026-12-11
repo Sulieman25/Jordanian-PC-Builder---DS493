@@ -1,0 +1,26 @@
+[
+  {
+    "question": "A shop offers DDR5 sticks but my board is DDR4-only. Should I buy them?",
+    "answer": "No. DDR5 will not fit a DDR4-only motherboard. Buy supported DDR4 instead.",
+    "source": "How do I check if parts go together_ PC Compatibility Guide.pdf | page 3",
+    "source_2": "",
+    "type": "technical_article",
+    "group_id": "article_fact_090"
+  },
+  {
+    "question": "I have 404.00 JOD. Is that enough to buy Intel Core i9-10900K at the catalogue price?",
+    "answer": "Yes. The listed price is 379.00 JOD, leaving 25.00 JOD.",
+    "source": "https://os-jo.com/intel-core-i9-10900k-processor-20-mb-cash-10-cores-20-thread-5-30-ghz-max-turbo",
+    "source_2": "",
+    "type": "catalog_budget",
+    "group_id": "catalog:https://os-jo.com/intel-core-i9-10900k-processor-20-mb-cash-10-cores-20-thread-5-30-ghz-max-turbo"
+  },
+  {
+    "question": "How much would Corsair Carbide SPEC-06 RGB Tempered Glass Case Black and NZXT C750 Gold Core 750W cost together at their listed prices?",
+    "answer": "178.00 JOD (79.00 + 99.00). This is a catalogue total, not confirmation of full compatibility or live stock.",
+    "source": "https://os-jo.com/corsair-carbide-spec-06-rgb-tempered-glass-case-black",
+    "source_2": "https://os-jo.com/nzxt-c750-750w-80-gold-full-modular-atx-3-1-pcie-5-1-gaming-power-supply-w-135mm-fluid-dynamic-bearing-fan-with-zero-fan-mode-black",
+    "type": "catalog_build_basket_total",
+    "group_id": "catalog:https://os-jo.com/corsair-carbide-spec-06-rgb-tempered-glass-case-black"
+  }
+]
