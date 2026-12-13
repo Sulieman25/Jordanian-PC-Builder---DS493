@@ -76,6 +76,13 @@ Since everything is in one notebook, running our project is very simple.
 - `JPCB_Phase3_Parts_B_C_GitHub.ipynb` — Parts B and C
 - `results/phase3/` — Training statistics, loss curves, and evaluation outputs
 
+### GGUF Model — Hugging Face
+
+The merged LoRA model was quantized to Q4_K_M and uploaded to a private Hugging Face repository.
+
+Model: https://huggingface.co/Yahya-Mohammad/jpcb-lora-q4-k-m
+
+Note: Access requires permission because the repository is private.
 ### Local Deployment
 The merged LoRA model was converted to GGUF Q4_K_M and tested locally with Ollama as `jpcb-local`.
 
