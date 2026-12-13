@@ -1,0 +1,13 @@
+{
+  "run": "unsloth",
+  "backend": "unsloth",
+  "load_4bit": true,
+  "max_steps": -1,
+  "trainable_params": 18087936,
+  "peak_memory_GiB": 5.08,
+  "train_time_s": 176.6,
+  "best_val_loss": 0.792,
+  "best_checkpoint": "/content/Jordanian-PC-Builder---DS493/results/phase3/_private_runs/unsloth/checkpoint-87",
+  "adapter_size_MB": 72.4,
+  "finished_steps": 87
+}
