@@ -1,0 +1,13 @@
+{
+  "model": "jpcb-local",
+  "quantization": "GGUF Q4_K_M",
+  "cpu": "Intel Core i7-11370H",
+  "ram_gb": 16,
+  "gpu": "NVIDIA RTX 3060 Laptop",
+  "vram_gb": 6,
+  "ollama_processor": "100% GPU",
+  "context_length": 4096,
+  "tokens_per_second": 78.12,
+  "test_questions": 30,
+  "results_file": "results_local_ollama.csv"
+}
