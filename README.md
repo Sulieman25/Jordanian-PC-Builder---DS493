@@ -80,7 +80,7 @@ Since everything is in one notebook, running our project is very simple.
 
 The merged LoRA model was quantized to Q4_K_M and uploaded to a private Hugging Face repository.
 
-Model: https://huggingface.co/Yahya-Mohammad/jpcb-lora-q4-k-m
+Model: https://huggingface.co/ds493-pc-builder/jpcb-lora-q4-k-m
 
 Note: Access requires permission because the repository is private.
 ### Local Deployment
