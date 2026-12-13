@@ -49,3 +49,36 @@ Since everything is in one notebook, running our project is very simple.
    * Test the Base, CPT, and SFT models on our `tests/test_questions.csv` file.
    * Save the results and charts in the `results/` folder.
    * Upload the light files to GitHub and the heavy model files to Hugging Face (if you have access to the required tokens).
+
+
+     
+---
+
+## Phase 3 — LoRA, QLoRA, Unsloth & Local Deployment
+
+**Base Model:** HuggingFaceTB/SmolLM2-1.7B-Instruct
+
+### Implementation
+- Part A: LoRA and QLoRA fine-tuning.
+- Part B: Unsloth QLoRA training and comparison.
+- Part C: LoRA merging, GGUF Q4_K_M conversion, and local Ollama deployment.
+
+### Training Comparison
+
+| Metric | QLoRA | Unsloth QLoRA |
+|---|---:|---:|
+| Training Time (s) | 250.5 | 176.6 |
+| Peak GPU Memory (GiB) | 2.81 | 5.08 |
+| Best Validation Loss | 0.7887 | 0.7920 |
+
+### Files
+- `PC-Builder.ipynb` — Phase 3 Part A
+- `JPCB_Phase3_Parts_B_C_GitHub.ipynb` — Parts B and C
+- `results/phase3/` — Training statistics, loss curves, and evaluation outputs
+
+### Local Deployment
+The merged LoRA model was converted to GGUF Q4_K_M and tested locally with Ollama as `jpcb-local`.
+
+Local inference outputs for 30 test questions are stored in `results/phase3/results_local_ollama.csv`.
+
+Human grading and the final evaluation comparison are pending.
