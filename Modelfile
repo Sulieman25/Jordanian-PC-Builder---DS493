@@ -1,0 +1,7 @@
+
+FROM ./jpcb-lora-Q4_K_M.gguf
+
+SYSTEM """You are a PC-building assistant for the Jordanian market. Answer concisely and accurately."""
+
+PARAMETER temperature 0
+PARAMETER num_predict 75
