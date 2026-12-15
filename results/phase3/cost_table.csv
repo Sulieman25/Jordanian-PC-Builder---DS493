@@ -1,3 +1,3 @@
 Run,Trainable params,Peak memory est. (GiB),Peak memory measured (GiB),Estimate error (%),Training time (s),Adapter size (MB),Best val loss
-LoRA (16-bit base),"18,087,936",7.39,8.2,-9.9,198.0,75.9,0.7615
-QLoRA (4-bit base),"18,087,936",5.24,6.07,-13.7,300.0,75.9,0.7887
+LoRA (16-bit base),"18,087,936",7.39,4.75,55.6,176.7,75.9,0.7618
+QLoRA (4-bit base),"18,087,936",5.24,2.6,101.5,214.7,75.9,0.7905
