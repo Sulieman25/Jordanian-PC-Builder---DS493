@@ -4,7 +4,7 @@
   "max_steps": -1,
   "trainable_params": 18087936,
   "peak_memory_GiB": 2.6,
-  "train_time_s": 214.7,
+  "train_time_s": 221.5,
   "best_val_loss": 0.7905,
   "best_checkpoint": "/content/Jordanian-PC-Builder---DS493/results/phase3/runs/qlora/checkpoint-87",
   "adapter_size_MB": 75.9

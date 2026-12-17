@@ -1,5 +1,6 @@
 {
   "activation_function": "gelu_new",
+  "add_cross_attention": false,
   "architectures": [
     "GPT2LMHeadModel"
   ],
@@ -33,7 +34,8 @@
       "max_length": 50
     }
   },
-  "transformers_version": "4.57.6",
+  "tie_word_embeddings": true,
+  "transformers_version": "5.27.1",
   "use_cache": true,
   "vocab_size": 50257
 }

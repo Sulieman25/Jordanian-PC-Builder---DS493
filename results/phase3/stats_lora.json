@@ -4,7 +4,7 @@
   "max_steps": -1,
   "trainable_params": 18087936,
   "peak_memory_GiB": 4.75,
-  "train_time_s": 176.7,
+  "train_time_s": 183.1,
   "best_val_loss": 0.7618,
   "best_checkpoint": "/content/Jordanian-PC-Builder---DS493/results/phase3/runs/lora/checkpoint-87",
   "adapter_size_MB": 75.9
