@@ -34,7 +34,8 @@ The LoRA adapter was merged into the FP16 base model via PEFT, converted to FP16
 | --- | --- | --- | --- | --- | ---: | ---: | ---: |
 | Intel Core i7-11370H | 16 GB | RTX 3060 | 6 GB | `Q4_K_M` | 4096 | 0.98 GiB | 78.12 tok/sec |
 
-* **Hugging Face (private repo):** https://huggingface.co/ds493-pc-builder/jpcb-lora-q4-k-m
+* **Hugging Face (private model weights / adapters):** https://huggingface.co/ds493-pc-builder/pc-builder
+* **Hugging Face (private GGUF repo):** https://huggingface.co/ds493-pc-builder/jpcb-lora-q4-k-m
 * **Ollama model name:** `jpcb-local` (`temperature=0`, `max_new_tokens=75`, ChatML template)
 
 ### Evaluation Scoreboard (30 Test Questions)
@@ -90,8 +91,7 @@ All models were evaluated on the same 30 test questions from Phase 2 with greedy
 
 2. **Run notebooks:**
 
-   * Open `PC-Builder.ipynb` and run top-to-bottom for Phase 3 Part A (LoRA & QLoRA).
-   * Open `JPCB_Phase3_Parts_B_C_GitHub.ipynb` for Part B (Unsloth) and Part C (PEFT merge, `llama.cpp` GGUF `Q4_K_M`, and Ollama testing).
+   * Open `PC-Builder.ipynb` and run top-to-bottom.
 
 ---
 
@@ -104,4 +104,4 @@ Phase 2 used `gpt2` for Continued Pretraining (CPT) and Supervised Fine-Tuning (
 * **Shihab:** Technical articles, 500 SFT Q&A pairs, EN translations of the 30 test questions, 2nd grader.
 * **Yahya:** Original 30 Arabic test questions, final grading tie-breaker, Phase 2 report.
 
-Large `.safetensors` checkpoints are stored in a **private Hugging Face repository**.
+Large `.safetensors` checkpoints are stored in a **private Hugging Face repository**: https://huggingface.co/ds493-pc-builder/pc-builder.
