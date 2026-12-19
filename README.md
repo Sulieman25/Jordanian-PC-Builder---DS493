@@ -69,7 +69,6 @@ All models were evaluated on the same 30 test questions from Phase 2 with greedy
 ## Repository Structure
 
 * `PC-Builder.ipynb` — Main notebook (Phase 2 & Phase 3 Part A: LoRA/QLoRA)
-* `JPCB_Phase3_Parts_B_C_GitHub.ipynb` — Phase 3 Parts B & C (Unsloth, merging, GGUF conversion, local deployment)
 * `config.yaml` — Training, LoRA, quantization, and evaluation settings
 * `requirements.txt` — Core Python dependencies
 * `SCOREBOARD.md` — Benchmark metrics and model evaluation summary
