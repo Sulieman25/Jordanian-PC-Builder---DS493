@@ -1,91 +1,108 @@
-# Jordanian PC Builder (JPCB) — Phase 2
+# Jordanian PC Builder (JPCB)
 
-## Project Overview
+**DS493 | Special Topics in Data Science**
 
-This repository holds Phase 2 of the **Jordanian PC Builder (JPCB)** project. Our goal is to train a small AI model (`gpt2`) on local PC parts and compatibility guides. We built a full training process, including Continued Pretraining (CPT) and Supervised Fine-Tuning (SFT), to make the model an expert in our specific topic.
+An end-to-end project building a domain-specific AI assistant for the Jordanian PC hardware market across multiple phases: Continued Pretraining (CPT) & SFT on GPT-2 (Phase 2), followed by LoRA, QLoRA, Unsloth fine-tuning, and local GGUF/Ollama deployment using **SmolLM2-1.7B-Instruct** (Phase 3).
 
-## Team Contributions
-
-**We all worked together** to scrape the local PC catalog data, and we discussed and made all major project decisions as a team. Here is how we broke down the rest of the tasks:
-
-* **Saif:** Handled data preprocessing and cleaning, built the Continued Pretraining (CPT) code, made the first SFT training demo, and was the 1st grader for evaluating the model.
-* **Sulieman:** Finished the Supervised Fine-Tuning (SFT) training, wrote the code to automatically upload files to GitHub and Hugging Face, and set up the repository structure.
-* **Shihab:** Collected the technical articles for training, created the 500 SFT question-answer pairs, translated the 30 test questions from Arabic to English , and was the 2nd grader.
-* **Yahya:** Wrote the original 30 Arabic test questions, acted as the final judge for any grading disagreements, and wrote the final Phase 2 report.
-
-## Model Checkpoints (Private Hugging Face Repo)
-
-To follow the Phase 2 rules and avoid overloading GitHub, we didn't save our huge `.safetensors` model files here. 
-
-Instead, our fully trained **CPT** and **SFT** models are safely stored in a **private Hugging Face repository**.
-
-## Repository Structure
-
-We put everything into one easy-to-use notebook so anyone can run it:
-
-* `PC-Builder.ipynb`: The main Jupyter Notebook with everything in one place (data loading,preprocessing,CPT, SFT, tracking metrics, and scoring the 30 questions).
-* `config.yaml`: Holds our main settings for training and testing.
-* `SCOREBOARD.md`: Shows the accuracy, refusal accuracy, and perplexity of our Base, CPT, and SFT models on the 30 test questions.
-* `data/`: Contains our local parts catalog (`components.csv`), technical PDFs, and the `sft_pairs.jsonl` file we made.
-* `tests/`: Contains our official benchmark `test_questions.csv`.
-* `results/`: Holds the loss curve charts (`cpt_loss.png`, `sft_loss.png`), training history logs, and CSV files showing how each model answered.
-
-## Setup Instructions & How to Run
-
-Since everything is in one notebook, running our project is very simple.
-
-1. **Environment Setup:**
-   Open `PC-Builder.ipynb` in Google Colab (we recommend using a T4 GPU). The first cell automatically installs all the needed libraries:
-
-   ```bash
-   pip install "transformers>=4.50,<5" "accelerate>=1,<2" "pymupdf>=1.24" "pandas>=2" "matplotlib>=3.7" "sentencepiece>=0.2" "gitpython" "huggingface_hub"
-   ```
-
-2. **Execution:**
-   Run the notebook cells from top to bottom. It will automatically:
-   * Download this GitHub repo to get the `data/` and `config.yaml` files.
-   * Run Continued Pretraining (CPT) and save the scores.
-   * Run Supervised Fine-Tuning (SFT) so the model learns how to answer properly.
-   * Test the Base, CPT, and SFT models on our `tests/test_questions.csv` file.
-   * Save the results and charts in the `results/` folder.
-   * Upload the light files to GitHub and the heavy model files to Hugging Face (if you have access to the required tokens).
-
-
-     
 ---
 
 ## Phase 3 — LoRA, QLoRA, Unsloth & Local Deployment
 
-**Base Model:** HuggingFaceTB/SmolLM2-1.7B-Instruct
+**Base Model:** `HuggingFaceTB/SmolLM2-1.7B-Instruct` (\~1.71B parameters, native ChatML template)\
+**Dataset:** 500 Q&A pairs from Phase 2 (450 train / 50 validation), formatted with system/user/assistant roles and `-100` label masking on non-assistant tokens (avg length: 93 tokens, max: 194 tokens).\
+**Adapter Config:** `r=16`, `lora_alpha=32`, `lora_dropout=0.05`, `target_modules="all-linear"`, `task_type="CAUSAL_LM"` (\~18.09M trainable parameters, \~1.05% of total).
 
-### Implementation
-- Part A: LoRA and QLoRA fine-tuning.
-- Part B: Unsloth QLoRA training and comparison.
-- Part C: LoRA merging, GGUF Q4_K_M conversion, and local Ollama deployment.
+### Training Cost & Loss Comparison (Single T4 GPU)
 
-### Training Comparison
+| Metric | LoRA (FP16) | QLoRA (4-bit NF4) | Unsloth QLoRA |
+| --- | ---: | ---: | ---: |
+| Trainable parameters (M) | 18.09 | 18.09 | 18.09 |
+| Estimated peak memory (GiB) | 7.39 | 5.24 | — |
+| Measured peak GPU memory (GiB) | 4.75 | 2.60 | 5.08 |
+| Training time (s) | 176.7 | 214.7 | 141.8 |
+| Adapter size (MB) | 75.9 | 75.9 | 75.9 |
+| Best validation loss | 0.7618 | 0.7905 | 0.7916 |
 
-| Metric | QLoRA | Unsloth QLoRA |
-|---|---:|---:|
-| Training Time (s) | 250.5 | 176.6 |
-| Peak GPU Memory (GiB) | 2.81 | 5.08 |
-| Best Validation Loss | 0.7887 | 0.7920 |
+* **QLoRA vs. LoRA:** Reduced peak GPU memory by **45.3%**, but increased training time by **21.5%** due to dequantization overhead.
+* **Unsloth vs. QLoRA:** Reduced training time by **34.0%**, while peak GPU memory increased by **95.4%** in our setup.
 
-### Files
-- `PC-Builder.ipynb` — Phase 3 Part A
-- `JPCB_Phase3_Parts_B_C_GitHub.ipynb` — Parts B and C
-- `results/phase3/` — Training statistics, loss curves, and evaluation outputs
+### Local Deployment (Ollama + GGUF)
 
-### GGUF Model — Hugging Face
+The LoRA adapter was merged into the FP16 base model via PEFT, converted to FP16 GGUF using `llama.cpp`, and quantized to `Q4_K_M` (reducing size from **3.19 GiB → 0.98 GiB**, a 69.3% reduction).
 
-The merged LoRA model was quantized to Q4_K_M and uploaded to a private Hugging Face repository.
+| Processor | RAM | GPU | VRAM | Quantization | Context | GGUF Size | Speed |
+| --- | --- | --- | --- | --- | ---: | ---: | ---: |
+| Intel Core i7-11370H | 16 GB | RTX 3060 | 6 GB | `Q4_K_M` | 4096 | 0.98 GiB | 78.12 tok/sec |
 
-Model: https://huggingface.co/ds493-pc-builder/jpcb-lora-q4-k-m
+* **Hugging Face (private repo):** https://huggingface.co/ds493-pc-builder/jpcb-lora-q4-k-m
+* **Ollama model name:** `jpcb-local` (`temperature=0`, `max_new_tokens=75`, ChatML template)
 
-Note: Access requires permission because the repository is private.
-### Local Deployment
-The merged LoRA model was converted to GGUF Q4_K_M and tested locally with Ollama as `jpcb-local`.
+### Evaluation Scoreboard (30 Test Questions)
 
-Local inference outputs for 30 test questions are stored in `results/phase3/results_local_ollama.csv`.
+All models were evaluated on the same 30 test questions from Phase 2 with greedy decoding (`max_new_tokens=75`). Answers were graded independently by two team members (`1`, `0.5`, or `0`).
 
-Human grading and the final evaluation comparison are pending.
+| Model | Accuracy | Refusal Accuracy | Peak GPU (GiB) | Training Time (s) |
+| --- | ---: | ---: | ---: | ---: |
+| GPT-2 Base (Phase 2) | 1.67% | 0% | — | — |
+| GPT-2 + CPT (Phase 2) | 1.67% | 0% | Not recorded | 1418.3 |
+| GPT-2 + SFT (Phase 2) | 0% | 0% | Not recorded | 529.1 |
+| **SmolLM2 Zero-shot** | **15.00%** | **85.71%** | — | — |
+| SmolLM2 Three-shot | 13.33% | 33.33% | — | — |
+| LoRA | 3.33% | 4.76% | 4.75 | 176.7 |
+| QLoRA | 6.67% | 9.52% | 2.60 | 214.7 |
+| Unsloth QLoRA | 6.67% | 9.52% | 5.08 | 141.8 |
+| Local `Q4_K_M` (Ollama) | 6.67% | 14.29% | — | — |
+
+**Key Takeaway:** Zero-shot **SmolLM2-1.7B-Instruct** is the safest model to ship today (highest accuracy at 15.00%, 85.7% refusal accuracy, far fewer hallucinations). Fine-tuning on 450 QA pairs caused refusal accuracy to collapse and increased hallucinations (20–26/30). Adding RAG over the real PC catalog is the recommended next step.
+
+### Phase 3 Team Contributions
+
+| Contributor | Student ID | Contribution |
+| --- | --- | --- |
+| Shihab Battah | 168257 | Coding lead 1: Part A of the coding |
+| Yahya Mohammed | 172206 | Coding lead 2: Parts B and C of the coding & second grader |
+| Saif Husban | 168372 | Report lead 1: Report building |
+| Sulieman Wardat | 170096 | Report lead 2: Report building & first grader |
+
+---
+
+## Repository Structure
+
+* `PC-Builder.ipynb` — Main notebook (Phase 2 & Phase 3 Part A: LoRA/QLoRA)
+* `JPCB_Phase3_Parts_B_C_GitHub.ipynb` — Phase 3 Parts B & C (Unsloth, merging, GGUF conversion, local deployment)
+* `config.yaml` — Training, LoRA, quantization, and evaluation settings
+* `requirements.txt` — Core Python dependencies
+* `SCOREBOARD.md` — Benchmark metrics and model evaluation summary
+* `data/` — Local parts catalog (`components.csv`), technical PDFs, and `sft_pairs.jsonl`
+* `tests/` — Official benchmark `test_questions.csv`
+* `results/` — Phase 2 and `results/phase3/` loss curves, training stats, and evaluation CSVs
+
+---
+
+## Setup & How to Run
+
+1. **Install dependencies** (recommended: Google Colab with a T4 GPU):
+
+   ```bash
+   pip install -r requirements.txt
+   ```
+
+   *(If running Part B Unsloth, install `unsloth` in the notebook cell so it matches your Colab PyTorch/CUDA build.)*
+
+2. **Run notebooks:**
+
+   * Open `PC-Builder.ipynb` and run top-to-bottom for Phase 3 Part A (LoRA & QLoRA).
+   * Open `JPCB_Phase3_Parts_B_C_GitHub.ipynb` for Part B (Unsloth) and Part C (PEFT merge, `llama.cpp` GGUF `Q4_K_M`, and Ollama testing).
+
+---
+
+## Phase 2 Summary (Archive)
+
+Phase 2 used `gpt2` for Continued Pretraining (CPT) and Supervised Fine-Tuning (SFT) on the scraped local PC catalog and technical articles.
+
+* **Saif:** Data preprocessing/cleaning, CPT code, initial SFT demo, 1st grader.
+* **Sulieman:** SFT training, GitHub/Hugging Face upload automation, repo setup.
+* **Shihab:** Technical articles, 500 SFT Q&A pairs, EN translations of the 30 test questions, 2nd grader.
+* **Yahya:** Original 30 Arabic test questions, final grading tie-breaker, Phase 2 report.
+
+Large `.safetensors` checkpoints are stored in a **private Hugging Face repository**.
