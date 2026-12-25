@@ -3,9 +3,9 @@
   "load_4bit": false,
   "max_steps": 60,
   "trainable_params": 18087936,
-  "peak_memory_GiB": 4.75,
-  "train_time_s": 142.9,
-  "best_val_loss": 0.9201,
+  "peak_memory_GiB": 4.83,
+  "train_time_s": 144.1,
+  "best_val_loss": 0.9199,
   "best_checkpoint": "/content/Jordanian-PC-Builder---DS493/results/phase3/runs/lora_smoke/checkpoint-60",
   "adapter_size_MB": 75.9
 }
